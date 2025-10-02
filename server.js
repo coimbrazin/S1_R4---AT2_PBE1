@@ -6,18 +6,27 @@ const PORT = 8081;
 
 app.use(express.json());
 
-app.post('/produtos', (req, res) => {
+function verificarLogin(pUsuario, pSenha) {
   try {
-    // Forma 1 - Desestruturação
-    // const { id, descricao, valor } = req.body.dadosProduto;
-    // const { nome, cpf } = req.body.dadosCliente;
-    // console.log(id, descricao, valor)
-    // console.log(nome, cpf)
+    if (pUsuario === "admin" && pSenha === 1234)
+      return "Login efetuado com sucesso!"
+    else {
+      throw new Error("Usuário ou senha incorretos, tente novamente!");
+    }
+  } catch (error) {
+    throw new Error(error);
+  }
+}
 
+app.post('/login', (req, res) => {
+  try {
+    const { usuario, senha } = req.body;
+    const resultado = verificarLogin(usuario, senha)
+    console.log(resultado)
     res.status(201).json({ result: `Dados recebidos com sucesso no servidor.` });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: 'Ocorreu um erro ao processar a solicitação', errorMessage: error.message })
+    res.status(500).json({ errorMessage: error.message })
   }
 })
 
