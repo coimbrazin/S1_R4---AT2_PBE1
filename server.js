@@ -6,14 +6,10 @@ const PORT = 8081;
 
 app.use(express.json());
 
-app.post('/produtos', (req, res) => {
+app.post('/mensagem', (req, res) => {
   try {
-    // Forma 1 - Desestruturação
-    // const { id, descricao, valor } = req.body.dadosProduto;
-    // const { nome, cpf } = req.body.dadosCliente;
-    // console.log(id, descricao, valor)
-    // console.log(nome, cpf)
-    
+    const { nome, idade, time } = req.body;
+    console.log(`Olá, ${nome}! Você tem ${idade} anos e torce para o ${time}!`)
     res.status(201).json({ result: `Dados recebidos com sucesso no servidor.` });
   } catch (error) {
     console.error(error);
