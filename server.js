@@ -1,4 +1,4 @@
-// Atividade 1
+// Atividade 2
 
 const express = require('express');
 const app = express();
@@ -13,7 +13,7 @@ app.post('/produtos', (req, res) => {
     // const { nome, cpf } = req.body.dadosCliente;
     // console.log(id, descricao, valor)
     // console.log(nome, cpf)
-    
+
     res.status(201).json({ result: `Dados recebidos com sucesso no servidor.` });
   } catch (error) {
     console.error(error);
